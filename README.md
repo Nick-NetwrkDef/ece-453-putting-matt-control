@@ -37,6 +37,9 @@ Differences from the iPhone app:
 3. Build settings: **Framework preset** `None`, **Build command** empty, **Build output directory** `public`.
 4. Save and Deploy. The site goes live at `https://<project>.pages.dev`, and you can add a custom domain under **Custom domains**.
 
+### Option A2: Cloudflare Workers (Git integration)
+If you created a **Worker** from the repository (Workers & Pages → Create → Import a repository), keep **Build command** empty and **Deploy command** `npx wrangler deploy`. `wrangler.jsonc` publishes `public/` only, as a static-assets Worker, and applies `public/_headers`. The Worker's name in Cloudflare must match `"name"` in `wrangler.jsonc` (`ece-453-putting-matt-control`), so edit one of them if they differ.
+
 ### Option B: Direct upload (no Git)
 1. **Workers & Pages → Create → Pages → Upload assets**.
 2. Name the project, then drag in the **contents** of `public/` (or the `green-control-site.zip` built from it).
@@ -89,6 +92,7 @@ public/                  ← the website (deploy this folder)
   manifest.webmanifest   lets Android/desktop install it as an app
 tests/                   unit tests and the browser test
 tools/serve.mjs          local preview server
+wrangler.jsonc           Cloudflare Workers config (publishes public/ only)
 archive/                 the original Flutter app and OpenCV repo, for reference (not deployed)
 ```
 

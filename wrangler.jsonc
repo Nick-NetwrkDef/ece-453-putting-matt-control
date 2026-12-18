@@ -1,0 +1,11 @@
+// Cloudflare Workers static-assets config. `npx wrangler deploy` publishes
+// public/ only (the rest of the repo is never served); public/_headers sets
+// the response headers. "name" must match the Worker's name in Cloudflare.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ece-453-putting-matt-control",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
